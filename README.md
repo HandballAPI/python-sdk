@@ -49,7 +49,7 @@ Not every league is held, and not every match has player lines. The [coverage pa
 ## Install
 
 ```bash
-pip install git+https://github.com/HandballAPI/python-sdk
+pip install handballapi
 ```
 
 Python 3.9 or newer. The only dependency is [httpx](https://www.python-httpx.org).
