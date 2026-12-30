@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "handballapi"
+dynamic = ["version"]
+description = "Official Python client for the Handball API: handball results, fixtures, league tables, player and goalkeeper statistics, squads, head to head and team ratings."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+authors = [{ name = "Handball API" }]
+keywords = [
+    "handball", "handball api", "handball data", "handball results", "handball scores", "handball statistics",
+    "handball league tables", "top scorers", "goalkeepers", "fixtures", "standings", "head to head", "team ratings",
+    "women's handball", "world championship", "sports data", "sports api", "sdk", "asyncio",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Framework :: AsyncIO",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.26,<1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "pytest-asyncio>=0.21", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://handballapi.com"
+Documentation = "https://handballapi.com/documentation"
+Source = "https://github.com/HandballAPI/python-sdk"
+Issues = "https://github.com/HandballAPI/python-sdk/issues"
+Changelog = "https://github.com/HandballAPI/python-sdk/blob/main/CHANGELOG.md"
+Support = "https://handballapi.com/support"
+
+[tool.hatch.version]
+path = "src/handballapi/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/handballapi"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/handballapi", "tests", "examples", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+strict = true
+files = ["src/handballapi"]
